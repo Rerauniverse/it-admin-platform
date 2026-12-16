@@ -9,7 +9,9 @@
 ## 效果演示与界面展示
 
 ### 🎬 项目宣传演示
-![ITAdmin Hub 宣传演示](screenshots/demo-preview.gif)
+
+
+https://github.com/user-attachments/assets/cb206e84-2b5e-4c58-be64-a5413e2527fc
 
 > 📥 **高清完整版宣传视频**：[点击查看 / 下载 `screenshots/demo.mp4`](screenshots/demo.mp4)（1280×800 · H.264）
 
