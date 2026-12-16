@@ -1,0 +1,28 @@
+services:
+  asset-manager:
+    build: .
+    container_name: it-admin-platform
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8088}:8000"
+    volumes:
+      - ./data:/app/data
+      - ./app.py:/app/app.py
+    environment:
+      - TZ=Asia/Shanghai
+      - DB_PATH=/app/data/assets.db
+      - ADMIN_USER=${ADMIN_USER:-admin}
+      - ADMIN_PASS=${ADMIN_PASS:-admin123}
+      # 可选：网络设备只读 SSH 巡检凭据
+      - FW_SSH_HOST=${FW_SSH_HOST:-}
+      - FW_SSH_USER=${FW_SSH_USER:-}
+      - FW_SSH_PASS=${FW_SSH_PASS:-}
+      - AC_SSH_HOST=${AC_SSH_HOST:-}
+      - AC_SSH_USER=${AC_SSH_USER:-}
+      - AC_SSH_PASS=${AC_SSH_PASS:-}
+      # 可选：MaxKB 知识库自动同步与浮窗集成
+      - MAXKB_URL=${MAXKB_URL:-}
+      - MAXKB_USER=${MAXKB_USER:-admin}
+      - MAXKB_PASS=${MAXKB_PASS:-}
+      - MAXKB_KB_ID=${MAXKB_KB_ID:-}
+      - MAXKB_ADMIN_TOKEN=${MAXKB_ADMIN_TOKEN:-}

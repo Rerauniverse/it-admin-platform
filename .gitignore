@@ -1,0 +1,23 @@
+# 运行数据与敏感凭据（严禁提交）
+.env
+data/
+ssl/
+video/
+*.db
+*.db-journal
+*.db-wal
+*.pem
+*.key
+*.crt
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

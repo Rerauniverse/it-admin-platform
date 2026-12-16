@@ -1,0 +1,35 @@
+# 可选：Nginx HTTPS 与第三方门禁系统反向代理配置示例
+# 使用前请将 door.example.com 替换为您的实际门禁平台域名，并准备好 SSL 证书
+
+server {
+    listen 8443 ssl;
+    ssl_certificate /etc/nginx/ssl/cert.pem;
+    ssl_certificate_key /etc/nginx/ssl/key.pem;
+    client_max_body_size 50M;
+    add_header Permissions-Policy "camera=*, microphone=*" always;
+    location / {
+        proxy_pass http://asset-manager:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}
+
+server {
+    listen 8444 ssl;
+    listen 80;
+    ssl_certificate /etc/nginx/ssl/cert.pem;
+    ssl_certificate_key /etc/nginx/ssl/key.pem;
+    underscores_in_headers on;
+    add_header Permissions-Policy "camera=*, microphone=*" always;
+    location / {
+        proxy_pass https://door.example.com;
+        proxy_ssl_server_name on;
+        proxy_set_header Host door.example.com;
+        proxy_set_header Referer https://door.example.com/;
+        proxy_set_header Origin https://door.example.com;
+        proxy_hide_header X-Frame-Options;
+        proxy_hide_header Content-Security-Policy;
+        proxy_cookie_domain door.example.com $host;
+        proxy_cookie_path / "/; SameSite=None; Secure";
+    }
+}
